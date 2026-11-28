@@ -1,6 +1,6 @@
 /* Author: Cameron Goit (cgoit092@mtroyal.ca)
 
-    browse.js - the brose view
+    browse.js - the browse view
 
 */
 
@@ -23,7 +23,7 @@ export function setupBrowseView(products) {
     const categoryOptions = document.querySelector("#categoryOptions");
     const ratingOptions = document.querySelector("#ratingOptions");
     const sortSelect = document.querySelector("#sortSelect");
-    const resultsGrid = document.querySelector("#resultGrid");
+    const resultsGrid = document.querySelector("#resultsGrid");
     const resultCount = document.querySelector("#resultCount");
     const noMatches = document.querySelector("#noMatches");
     const chipList = document.querySelector("#activeFilters");
@@ -111,7 +111,7 @@ export function setupBrowseView(products) {
         const nameOk = product.title.toLowerCase().includes(filters.name);
         const categoryOk = filters.categories.length === 0 || filters.categories.includes(product.category);
         const ratingOk = filters.ratings.length === 0 || filters.ratings.includes(Math.round(product.rating));
-        const overOk = filters.over === null || product.price > filters.under;
+        const overOk = filters.over === null || product.price > filters.over;
         const underOk = filters.under === null || product.price < filters.under;
         return nameOk && categoryOk && ratingOk && overOk && underOk;
     }
@@ -123,10 +123,10 @@ export function setupBrowseView(products) {
             .filter( product => matches(product, filters) )
             .sort( sorters[sortSelect.value] );
         
-            showProducts(resultsGrid, results);
-            resultCount.textContent = `Showing ${results.length} of ${products.length} products`;
-            noMatches.classList.toggle("hidden", results.length > 0);
-            showChips(filters);
+        showProducts(resultsGrid, results);
+        resultCount.textContent = `Showing ${results.length} of ${products.length} products`;
+        noMatches.classList.toggle("hidden", results.length > 0);
+        showChips(filters);
     }
 
     function showChips(filters) {

@@ -1,6 +1,6 @@
 /* Author: Cameron Goit (cgoit092@mtroyal.ca)
 
-    ui.js - helpers that for some of the view files.
+    ui.js - helpers for some of the view files.
 
 */
 import { registerAction } from "./router.js";
@@ -29,7 +29,7 @@ export function starText(rating) {
     return "★".repeat(filled) + "☆".repeat(5 - filled);
 }
 
-/* Bulding Help */
+/* Building Help */
 
 /* Shortcut for createElement + class + text, which is repeated often */
 export function createElement(tag, className, text) {

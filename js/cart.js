@@ -25,7 +25,7 @@ export class Cart {
         this.onChange = null;
     }
 
-    /* Needs to be called after evey change made to the cart */
+    /* Needs to be called after every change made to the cart */
     save() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items));
         if (this.onChange) {

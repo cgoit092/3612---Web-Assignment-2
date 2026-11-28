@@ -31,7 +31,7 @@ export function setupCartView(cart) {
     // Typing a new quantity in a row.
     rows.addEventListener("change", e => {
         if (e.target.matches(".quantity-input")) {
-            cart.setQuantity(e.target.dataset.id, Number(e.targret.value));
+            cart.setQuantity(e.target.dataset.id, Number(e.target.value));
             showCart();
         }
     })
@@ -67,7 +67,7 @@ export function setupCartView(cart) {
         row.querySelector(".item-subtotal").textContent = formatMoney(item.price * item.quantity);
         row.querySelector(".quantity-input").value = item.quantity;
 
-        row.querySelectorAll("[data-view], [data-action, .quantity-input").forEach( element => {
+        row.querySelectorAll("[data-view], [data-action], .quantity-input").forEach( element => {
             element.dataset.id = item.id;
         });
         return row;

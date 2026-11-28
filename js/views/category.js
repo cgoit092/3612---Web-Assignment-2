@@ -5,7 +5,7 @@
 */
 
 import { getCategories } from "../data.js";
-import { cloneTemplate, formatCategory, fromatCategory } from "../ui.js";
+import { cloneTemplate, formatCategory } from "../ui.js";
 
 export function setupCategoryView(products) {
     const grid = document.querySelector("#categoryGrid");
@@ -26,6 +26,6 @@ function createCategoryTile(category, productsInCategory) {
     image.alt = "";
 
     tile.querySelector("h3").textContent = formatCategory(category);
-    tile.querySelector("p").textContent = productsInCategory.length + "products";
+    tile.querySelector("p").textContent = productsInCategory.length + " products";
     return tile;
 }

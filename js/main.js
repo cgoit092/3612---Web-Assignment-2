@@ -9,10 +9,10 @@ import { Cart } from "./cart.js";
 import { registerAction, showView, startRouter } from "./router.js";
 import { setupSharedActions, showToast } from "./ui.js";
 import { setupHomeView } from "./views/home.js";
-//import { setupCategoryView } from "./views/category.js";
+import { setupCategoryView } from "./views/category.js";
 import { setupBrowseView } from "./views/browse.js";
-//import { setupProductView } from "./views/product.js"
-//import { setupCartView } from "./views/cart"
+import { setupProductView } from "./views/product.js"
+import { setupCartView } from "./views/cartView.js"
 
 document.addEventListener("DOMContentLoaded", start);
 
@@ -41,10 +41,10 @@ async function start() {
     // Every view finds its elements and registers with the router
     setupSharedActions();
     setupHomeView(products);
-    //setupCategoryView(products);
+    setupCategoryView(products);
     setupBrowseView(products);
-    //setupProductView(products, cart);
-    //setupCartView(cart);
+    setupProductView(products, cart);
+    setupCartView(cart);
 
     // "+" button on a product card is handled once here (its the same in every view)
     registerAction("add-to-cart", button => {
